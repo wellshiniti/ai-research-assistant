@@ -1,0 +1,19 @@
+{
+    "base_model": {
+        "model": "Qwen2.5-0.5B-Instruct",
+        "test_loss": 2.906186362025282,
+        "perplexity": 18.28692570249819,
+        "test_articles": 1000,
+        "test_tokens": 154480
+    },
+    "fine_tuned_model": {
+        "model": "Qwen2.5-0.5B-Instruct + LoRA",
+        "test_loss": 2.6473379179040486,
+        "perplexity": 14.116409540617694,
+        "test_articles": 1000,
+        "test_tokens": 154480
+    },
+    "loss_difference": -0.25884844412123353,
+    "loss_improvement_percent": 8.906808162875196,
+    "interpretation": "Fine-tuned model has lower test loss."
+}

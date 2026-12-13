@@ -1,0 +1,62 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Hugging Face, datasets, model and library caches
+.cache/
+huggingface/
+transformers_cache/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+*.credentials
+secrets/
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Generated datasets and retrieval/index artifacts
+# Rebuild with src/collect_s2orc.py, src/data_processing.py, and src/build_index.py.
+data/raw/
+data/processed/
+data/retrieval/
+indexes/numpy/
+
+# Model and library build outputs
+build/
+dist/
+*.egg-info/
+site/

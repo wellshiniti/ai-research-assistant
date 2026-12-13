@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered scientific research assistant">
+    <title>AI Research Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <header class="topbar">
+            <a class="brand" href="/">
+                <div class="brand-icon">AI</div>
+                <div>
+                    <span class="brand-name">Research Assistant</span>
+                    <span class="brand-caption">SCIENTIFIC KNOWLEDGE DISCOVERY</span>
+                </div>
+            </a>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>System ready</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+
+            <section class="hero">
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    ARTIFICIAL INTELLIGENCE RESEARCH
+                </div>
+
+                <h1>
+                    Explore scientific knowledge
+                    <span>with AI.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Ask research questions and discover insights from
+                    a collection of 50,000 scientific articles.
+                </p>
+            </section>
+
+            <section class="search-section">
+                <form id="question-form">
+                    <label for="question-input">Your research question</label>
+
+                    <div class="search-box">
+                        <textarea
+                            id="question-input"
+                            placeholder="e.g. How are transformer models used in natural language processing?"
+                            rows="3"
+                            required
+                        ></textarea>
+
+                        <div class="search-footer">
+                            <span class="input-hint">
+                                <span class="hint-icon">↵</span>
+                                Ask anything about AI and Machine Learning
+                            </span>
+
+                            <button type="submit" id="ask-button">
+                                <span id="button-label">Ask AI</span>
+                                <span class="button-arrow">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="suggestions">
+                    <span class="suggestions-label">TRY ASKING</span>
+
+                    <button class="suggestion-chip" data-question="What are the main applications of reinforcement learning in robotics?">
+                        Reinforcement Learning
+                    </button>
+
+                    <button class="suggestion-chip" data-question="How are transformer models used in natural language processing?">
+                        Transformers in NLP
+                    </button>
+
+                    <button class="suggestion-chip" data-question="What are the main challenges of explainable artificial intelligence?">
+                        Explainable AI
+                    </button>
+                </div>
+            </section>
+
+            <section id="loading-section" class="loading-section hidden">
+                <div class="loading-spinner"></div>
+                <div>
+                    <strong>Researching your question</strong>
+                    <p>Searching scientific articles and generating an answer...</p>
+                </div>
+            </section>
+
+            <section id="error-section" class="error-section hidden">
+                <strong>Something went wrong</strong>
+                <p id="error-message"></p>
+            </section>
+
+            <section id="results-section" class="results-section hidden">
+
+                <div class="results-heading">
+                    <div>
+                        <span class="section-eyebrow">RESEARCH RESULTS</span>
+                        <h2>AI-generated answer</h2>
+                    </div>
+
+                    <span class="result-badge">Completed</span>
+                </div>
+
+                <div class="question-card">
+                    <span class="card-label">YOUR QUESTION</span>
+                    <p id="result-question"></p>
+                </div>
+
+                <article class="answer-card">
+                    <div class="answer-header">
+                        <div class="answer-icon">AI</div>
+                        <div>
+                            <strong>Research Assistant</strong>
+                            <span id="model-name">Fine-tuned Qwen model</span>
+                        </div>
+                    </div>
+
+                    <div id="answer-content" class="answer-content"></div>
+                    <div class="citation-help">
+                        <span class="citation-help-mark">[1]</span>
+                        Inline source references connect the answer to the articles below.
+                    </div>
+                </article>
+
+                <section class="sources-section">
+                    <div class="sources-heading">
+                        <div>
+                            <span class="section-eyebrow">KNOWLEDGE SOURCES</span>
+                            <h2>Retrieved scientific articles</h2>
+                        </div>
+
+                        <span id="source-count" class="source-count"></span>
+                    </div>
+
+                    <p class="sources-description">
+                        Articles retrieved through semantic search. Expand an article to read its abstract.
+                    </p>
+                    <div id="sources-list" class="sources-list"></div>
+                </section>
+
+                <div class="disclaimer">
+                    <span>ⓘ</span>
+                    AI-generated responses are based on the abstracts of retrieved
+                    scientific articles. Always consult the original publications
+                    for complete research details.
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <span>AI Research Assistant</span>
+            <span>Powered by Qwen · LoRA · Semantic Search · RAG</span>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

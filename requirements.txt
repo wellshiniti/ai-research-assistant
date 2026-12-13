@@ -1,0 +1,25 @@
+# Deep Learning
+torch==2.14.1
+
+# Hugging Face / LLM
+transformers==5.25.0
+peft==0.22.0
+safetensors
+trl==1.19.0
+accelerate
+huggingface_hub
+
+# Dataset and Parquet processing
+datasets==5.2.0
+pyarrow
+json-repair
+
+# Retrieval
+sentence-transformers
+numpy
+
+# Web application
+Flask
+
+# Testing
+pytest

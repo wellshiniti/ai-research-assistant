@@ -1,0 +1,7 @@
+{
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "epoch": 1,
+    "train_loss": 2.6887425557151436,
+    "validation_loss": 2.7477390575408935,
+    "best_validation_loss": 2.7477390575408935
+}
