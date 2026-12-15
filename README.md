@@ -73,9 +73,6 @@ The complete runtime flow is:
 | Hugging Face Hub | Dataset and model access |
 | PyArrow | Reading S2ORC Parquet shards |
 | Hugging Face Datasets | Dataset exploration and notebook workflow |
-| `json-repair` | Repairing JSON text generated in the SFT dataset script |
-| Accelerate | Model loading support used by the scripts |
-| pytest | Testing dependency; no test suite is currently present in the repository structure |
 
 The application does not use FAISS in the current implementation. It uses a NumPy embedding matrix and NumPy similarity calculations.
 
@@ -311,7 +308,6 @@ AI-Research-Assistant/
 │   ├── train_domain_adaptation.py
 │   ├── evaluate_models.py
 │   ├── evaluate_qa.py
-│   └── generate_sft_dataset.py
 ├── data/
 │   ├── raw/
 │   │   └── s2orc_ai_ml_10000.jsonl
@@ -357,7 +353,6 @@ AI-Research-Assistant/
 | `src/train_domain_adaptation.py` | Train the LoRA domain adapter |
 | `src/evaluate_models.py` | Compare test loss and perplexity |
 | `src/evaluate_qa.py` | Generate and compare qualitative QA answers |
-| `src/generate_sft_dataset.py` | Generate SFT-style question-answer examples with a separate Qwen model |
 
 ## Installation and Setup
 
@@ -533,17 +528,6 @@ HTTP status: `400`.
 
 HTTP status: `500`.
 
-## Results and Screenshots
-
-A screenshot section can be added here in a future project revision. The repository does not currently contain confirmed application screenshots, so no image files or screenshot paths are referenced.
-
-Potential artifacts to document in future screenshots include:
-
-- The browser search interface.
-- A generated answer with inline citations.
-- Retrieved source cards and similarity scores.
-- Health-check output.
-
 ## Limitations and Future Improvements
 
 ### Known Limitations
@@ -557,20 +541,6 @@ Potential artifacts to document in future screenshots include:
 - Training duration and full hardware timing are not recorded.
 - The exact license for the LoRA adapter is not specified; the base model and dataset terms must be consulted separately.
 - The repository does not contain a confirmed test suite, despite including pytest in `requirements.txt`.
-
-### Proposed Future Improvements
-
-The following items are proposals, not existing features:
-
-- Add formal factuality, faithfulness, completeness, and citation-quality evaluation.
-- Add a reranking stage after initial retrieval.
-- Evaluate the retrieval component with relevance judgments.
-- Add full-text retrieval or configurable context windows where legal and technically feasible.
-- Make embedding model device selection configurable instead of requesting CUDA directly.
-- Persist experiment metadata, training duration, and hardware timing consistently.
-- Add automated unit and integration tests.
-- Add version pinning for dependencies that are currently unpinned.
-- Add confirmed application screenshots and deployment documentation.
 
 ## Model Card
 
